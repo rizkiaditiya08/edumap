@@ -1,0 +1,383 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1e293b;
+    background: #f1f5f9;
+}
+
+body {
+    min-width: 320px;
+    background: #f1f5f9;
+}
+
+.topbar {
+    min-height: 82px;
+    padding: 16px 28px;
+    background: #123c69;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-logo {
+    font-size: 36px;
+}
+
+.brand h1 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.brand p {
+    color: #dbeafe;
+    font-size: 13px;
+}
+
+.region {
+    font-size: 13px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+    align-items: start;
+}
+
+.sidebar,
+.map-panel {
+    min-width: 0;
+    background: #fff;
+    border-radius: 12px;
+    padding: 19px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, .07);
+}
+
+.intro h2,
+.map-heading h2 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.intro p,
+.map-heading p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.search-label {
+    display: block;
+    margin: 19px 0 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.search-input,
+#coordinateInput {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+}
+
+.search-input:focus,
+#coordinateInput:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
+}
+
+.stat-card {
+    margin: 17px 0 23px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #eaf2ff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-card span:first-child {
+    display: block;
+    color: #475569;
+    font-size: 12px;
+}
+
+.stat-card strong {
+    display: block;
+    margin-top: 5px;
+    color: #123c69;
+    font-size: 28px;
+}
+
+.stat-emoji {
+    font-size: 32px;
+}
+
+.location-section h3,
+.drawing-section h3 {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.location-list {
+    display: grid;
+    gap: 9px;
+}
+
+.location-item {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.location-item:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+.location-item strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.location-item small {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.category {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 10px;
+}
+
+.empty-result {
+    color: #64748b;
+    font-size: 12px;
+    padding: 8px 0;
+}
+
+.drawing-section {
+    margin-top: 24px;
+    padding-top: 19px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.help-text {
+    margin-bottom: 10px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#coordinateInput {
+    display: block;
+    resize: vertical;
+    min-height: 105px;
+    margin-bottom: 9px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.btn {
+    width: 100%;
+    padding: 11px 12px;
+    margin: 0 0 8px;
+    border: 0;
+    border-radius: 7px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn:hover {
+    filter: brightness(.93);
+}
+
+.btn-blue { background: #2563eb; }
+.btn-green { background: #16a34a; }
+.btn-red { background: #dc2626; margin-top: 13px; }
+
+.drawing-help {
+    margin-top: 13px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.drawing-help h4 {
+    margin-bottom: 7px;
+    font-size: 12px;
+}
+
+.drawing-help ul {
+    padding-left: 17px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.save-status {
+    color: #15803d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.map-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    color: #475569;
+    font-size: 11px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-dot.school { background: #2563eb; }
+.legend-dot.campus { background: #16a34a; }
+
+/* Tinggi peta wajib ditentukan agar Leaflet dapat terlihat */
+#map {
+    width: 100%;
+    height: 620px;
+    min-height: 400px;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    z-index: 1;
+}
+
+.map-message {
+    padding-top: 8px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.map-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    color: #64748b;
+    font-size: 10px;
+}
+
+.popup-content h3 {
+    margin-bottom: 7px;
+    color: #123c69;
+    font-size: 14px;
+}
+
+.popup-content p {
+    margin-bottom: 4px;
+    font-size: 12px;
+}
+
+.footer {
+    padding: 20px;
+    background: #123c69;
+    color: #fff;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.disclaimer {
+    color: #dbeafe;
+    font-size: 10px;
+}
+
+@media (max-width: 950px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    #map {
+        height: 520px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .brand h1 { font-size: 20px; }
+
+    .layout {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .sidebar,
+    .map-panel {
+        padding: 14px;
+    }
+
+    .map-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #map {
+        height: 430px;
+        min-height: 350px;
+    }
+
+    .map-footer {
+        flex-direction: column;
+    }
+}

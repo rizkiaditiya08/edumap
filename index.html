@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMap Gresik - Peta Pendidikan</title>
+
+    <!-- Leaflet dan Leaflet Draw: CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+
+    <!-- CSS aplikasi -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo">🎓</div>
+            <div>
+                <h1>EduMap Gresik</h1>
+                <p>Sistem Informasi Geografis Pendidikan</p>
+            </div>
+        </div>
+        <div class="region">📍 Kabupaten Gresik, Jawa Timur</div>
+    </header>
+
+    <main class="layout">
+        <aside class="sidebar">
+            <section class="intro">
+                <h2>Informasi Pendidikan</h2>
+                <p>Temukan lokasi sekolah dan perguruan tinggi di Kabupaten Gresik.</p>
+            </section>
+
+            <label class="search-label" for="searchInput">Cari lokasi</label>
+            <input id="searchInput" class="search-input" type="search"
+                   placeholder="Nama sekolah, kampus, atau alamat...">
+
+            <div class="stat-card">
+                <div>
+                    <span>Total lokasi pendidikan</span>
+                    <strong id="totalLokasi">0</strong>
+                </div>
+                <span class="stat-emoji">🏫</span>
+            </div>
+
+            <section class="location-section">
+                <h3>Daftar Lokasi Pendidikan</h3>
+                <div id="locationList" class="location-list"></div>
+            </section>
+
+            <section class="drawing-section">
+                <h3>Tambah objek dengan koordinat</h3>
+                <p class="help-text">
+                    Masukkan satu titik per baris dengan format <b>latitude, longitude</b>.
+                    Polyline memerlukan minimal 2 titik dan Polygon minimal 3 titik.
+                </p>
+                <textarea id="coordinateInput" rows="5"
+                    placeholder="-7.1555, 112.6545&#10;-7.1600, 112.6570&#10;-7.1650, 112.6600"></textarea>
+
+                <button id="addPolyline" class="btn btn-blue" type="button">＋ Tambah Polyline</button>
+                <button id="addPolygon" class="btn btn-green" type="button">＋ Tambah Polygon</button>
+
+                <div class="drawing-help">
+                    <h4>Menggambar langsung di peta</h4>
+                    <ul>
+                        <li>Pilih ikon garis untuk membuat Polyline.</li>
+                        <li>Pilih ikon Polygon untuk membuat area.</li>
+                        <li>Klik beberapa titik pada peta, lalu klik dua kali untuk selesai.</li>
+                        <li>Gunakan ikon Edit atau Hapus pada toolbar untuk mengubah objek.</li>
+                    </ul>
+                </div>
+
+                <button id="deleteAll" class="btn btn-red" type="button">Hapus Semua Garis dan Area</button>
+                <p id="saveStatus" class="save-status" role="status">Data gambar disimpan otomatis di browser ini.</p>
+            </section>
+        </aside>
+
+        <section class="map-panel">
+            <div class="map-heading">
+                <div>
+                    <h2>Peta Digital Pendidikan</h2>
+                    <p>Wilayah Kabupaten Gresik</p>
+                </div>
+                <div class="legend">
+                    <span><i class="legend-dot school"></i> Sekolah</span>
+                    <span><i class="legend-dot campus"></i> Kampus</span>
+                </div>
+            </div>
+
+            <div id="map" aria-label="Peta digital Kabupaten Gresik"></div>
+            <p id="mapMessage" class="map-message">
+                Jika peta tidak tampil, periksa koneksi internet dan pemuatan Leaflet.
+            </p>
+            <div class="map-footer">
+                <span>© OpenStreetMap contributors</span>
+                <span>EduMap Gresik</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <strong>EduMap Gresik | Web GIS Pendidikan</strong>
+        <p>Dibangun menggunakan HTML5, CSS3, JavaScript, Leaflet, Leaflet Draw, dan OpenStreetMap.</p>
+        <p class="disclaimer">Koordinat contoh perlu diverifikasi sebelum digunakan sebagai data resmi.</p>
+    </footer>
+
+    <!-- Urutan penting: Leaflet, Leaflet Draw, lalu script aplikasi -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
